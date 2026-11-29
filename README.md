@@ -1,3 +1,7 @@
+## Forensic Audit (experimental)
+
+[Open local audit](./forensic-audit.html). Import the explicit JSON schema shown in [fictional example](./examples/forensic-audit.example.json). EVM chain keys use `evm:1` etc.; native assets use an explicit empty contract in both registry and transfer. Event index must identify a unique transfer within a transaction (log index / vout / instruction identifier normalized to an integer). Registry is user supplied and must be independently verified. ISO timestamps with offsets or JST `YYYY-MM-DD HH:mm:ss`; amounts must be decimal strings. Equal-amount later sweep candidates only, no partial/combined attribution. Merchant order groups are not bank verification. ZIP includes selected original bytes, report, input, SHA-256 manifest; verify the extracted directory locally. No live queries from this page. Not a complete forensic or legal determination. Run `npm run forensic:test` (Node 22+).
+
 ### Real-record reconciliation compatibility (November 2026)
 
 The **[four-stream reconciliation page](./flow-reconcile.html)** also accepts an optional *pre-existing audit journal CSV* containing `kind`, `asset`, `raw_amount`, and `wallet_delta`. This is an alternative to uploading separate deposit/exchange/lending/withdrawal files. It maps eight documented journal kinds into the standardized flow types and preserves zero-quantity deposit records, exact scientific-notation amounts, linked swap pairs, and pending withdrawal fee *quotes*.

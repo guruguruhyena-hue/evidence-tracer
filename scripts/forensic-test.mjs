@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {audit,equal,safePath,verifyFiles,digest} from '../src/forensic-core.js';
+import {zipStore} from '../src/forensic-zip.js';
+import fs from 'node:fs';
+const x=JSON.parse(fs.readFileSync(new URL('../examples/forensic-audit.example.json',import.meta.url),'utf8'));
+assert(equal('10.000','10'));assert(!equal('0.1','0.100000000000000001'));
+assert.equal(audit(x).findings[0].candidates.length,1);
+let y=structuredClone(x);y.transfers.push({...y.transfers[0]});assert(audit(y).events[1].flags.includes('DUPLICATE_EVENT'));
+y.transfers[1].eventIndex='1';assert(!audit(y).events[1].flags.includes('DUPLICATE_EVENT'));
+y.transfers[0].contract='wrong';assert(!audit(y).events[0].eligible);
+y=structuredClone(x);y.transfers[0].amount='0';assert(!audit(y).events[0].eligible);
+assert(!safePath('../x'));assert(!safePath('a\\b'));assert(safePath('原本/a.pdf'));
+const b=new TextEncoder().encode('example'),entries=new Map([['a.txt',b]]);
+assert.equal((await verifyFiles(entries,[{path:'a.txt',sha256:await digest(b),size:b.length}])).results[0].status,'MATCH');
+assert.equal((await verifyFiles(entries,[{path:'a.txt',sha256:'0'.repeat(64)}])).results[0].status,'MISMATCH');
+assert.equal(new DataView(await zipStore(entries).arrayBuffer()).getUint32(0,true),0x04034b50);
+console.log('Forensic tests passed');

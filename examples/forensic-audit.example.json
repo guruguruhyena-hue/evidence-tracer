@@ -1,0 +1,37 @@
+{
+  "registry": [
+    {
+      "chain": "evm:1",
+      "asset": "DEMO",
+      "contract": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "targets": [],
+  "swaps": [
+    {
+      "id": "SW-DEMO",
+      "timestamp": "2025-01-01 10:00",
+      "chain": "evm:1",
+      "assetIn": "DEMO",
+      "amountIn": "10",
+      "assetOut": "OTHER",
+      "amountOut": "2",
+      "depositAddress": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "aggregationAddress": "0xcccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "transfers": [
+    {
+      "chain": "evm:1",
+      "txid": "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "eventIndex": "0",
+      "timestamp": "2025-01-02T01:00:00Z",
+      "asset": "DEMO",
+      "amount": "10",
+      "contract": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "to": "0xcccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "merchant": []
+}
