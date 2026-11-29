@@ -33,7 +33,7 @@
 <article class="step"><span class="number">5</span><div class="step-content"><h3>入金履歴とチェーン記録を突合</h3><p>同じ画面の「<strong>04 · Deposit Reconciliation</strong>」へ入金PDF / CSVを追加し、「<strong>Reconcile imported records</strong>」を実行。TxID・通貨・数量・送金先・日時を比較します。</p><a class="action" href="./index.html">入金照合画面へ →</a><p class="detail">SOL / BaseはTxID照会も可能。照合成功でも運営者の管理権・契約上の債務まで証明しません。</p></div></article>
 <article class="step"><span class="number">6</span><div class="step-content"><h3>証拠一式を保存・提出に備える</h3><p><strong>Export JSON / CSV、Print / Save PDF</strong>で結果を保存。日時・TxID・出典・PDF原本のSHA-256を確認し、警察提出用の説明と証拠番号を付けます。</p><a class="action" href="./report.html">警察提出用の整理画面 →</a><p class="detail">結果を公開SNSやGitHubにアップする場合、個人アドレス・連絡先等の公開範囲に注意。</p></div></article>
 </div></section>
-<section class="note-block"><h2>追加：証拠検証（実験版）</h2><p>標準JSONで内部交換後の同額集約候補、公式コントラクト照合、重複イベント、類似送信元、外部精算の注文グループを確認します。原本と結果をZIPにまとめ、展開後のハッシュを検証できます。ライブ再照会・資金帰属の証明ではありません。</p><a href="./forensic-audit.html">Forensic Audit を開く</a></section><section class="note-block"><h2>照合結果の読み方</h2><div class="legend">
+<section class="note-block"><h2>追加：証拠検証（実験版）</h2><p>標準JSONで内部交換後の同額集約候補、公式コントラクト照合、重複イベント、類似送信元、外部精算の注文グループを確認します。原本と結果をZIPにまとめ、展開後のハッシュを検証できます。合算・部分集約とレンディング利益候補も入力JSONで確認できます。別画面の公開API個別再照会はBTC・EVM対応。資金帰属や利益の裏付けを自動証明しません。</p><a href="./forensic-audit.html">Forensic Audit を開く</a></section><section class="note-block"><h2>照合結果の読み方</h2><div class="legend">
 <div><b>✅ 一致した記録</b><small>対象のTxIDや数量などが照合できた範囲。元のチェーン上の取引結果も確認。</small></div>
 <div><b>⚠️ 要確認 / 未照合</b><small>記録不足・日時差・API失敗等。未送金や不正が証明されたわけではありません。</small></div>
 <div><b>📩 サービスの「送金済」</b><small>IZAKA-YAの画面上の表示。本人ウォレットへの実着金確認とは別です。</small></div>

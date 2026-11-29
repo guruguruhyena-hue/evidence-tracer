@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {audit} from '../src/forensic-core.js';
+import {extendedAudit} from '../src/forensic-extended.js';
+import {recheck} from '../src/forensic-live.js';
+import fs from 'node:fs';
+const x=JSON.parse(fs.readFileSync(new URL('../examples/forensic-audit.example.json',import.meta.url),'utf8'));
+const run=x=>extendedAudit(x,audit(x));
+assert.equal(run(x).sweepGroups[0].residual,'0');
+assert.equal(run(x).sweepGroups[0].candidates.length,1);
+assert.equal(run(x).lendingReview[0].status,'PROFIT_BACKING_NOT_ESTABLISHED');
+let y=structuredClone(x);y.swaps[0].amountIn='4';y.swaps.push({...y.swaps[0],id:'second',amountIn:'6'});assert(run(y).sweepGroups[0].candidates.some(c=>c.swapIds.length===2));
+y=structuredClone(x);y.transfers[0].amount='4';y.transfers.push({...y.transfers[0],eventIndex:'1',amount:'6'});assert(run(y).sweepGroups[0].candidates.some(c=>c.rows.length===2));
+y=structuredClone(x);y.transfers[0].amount='9.9';y.sweepScopes[0].observedFee='0.1';assert.equal(run(y).sweepGroups[0].residual,'0');assert(run(y).sweepGroups[0].candidates.some(c=>c.kind==='FEE_DIFFERENCE_CANDIDATE'));
+const txid='a'.repeat(64),row={chain:'btc',txid,eventIndex:'0',to:'demo',amount:'0.000001'};
+const fake=async()=>new Response(JSON.stringify({txid,vout:[{value:100,scriptpubkey_address:'demo'}],status:{confirmed:true,block_height:1}}));
+assert.equal((await recheck(row,fake)).status,'TWO_PROVIDER_OUTPUT_MATCH');
+assert.equal((await recheck(row,async()=>{throw Error('offline')})).status,'INCOMPLETE_OR_PROVIDER_DISAGREEMENT');
+console.log('Extended forensic tests passed');

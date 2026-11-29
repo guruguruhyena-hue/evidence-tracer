@@ -33,5 +33,41 @@
       "to": "0xcccccccccccccccccccccccccccccccccccccccc"
     }
   ],
-  "merchant": []
+  "merchant": [],
+  "sweepScopes": [
+    {
+      "id": "SCOPE-DEMO",
+      "chain": "evm:1",
+      "asset": "DEMO",
+      "depositAddress": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "aggregationAddress": "0xcccccccccccccccccccccccccccccccccccccccc",
+      "start": "2025-01-01T00:00:00Z",
+      "end": "2025-01-03T00:00:00Z",
+      "openingBalance": "10",
+      "closingBalance": "0",
+      "observedFee": "0"
+    }
+  ],
+  "loans": [
+    {
+      "id": "LOAN-DEMO",
+      "chain": "evm:1",
+      "asset": "DEMO",
+      "principal": "10",
+      "profit": "1",
+      "start": "2025-01-01T00:00:00Z",
+      "end": "2025-01-03T00:00:00Z",
+      "wallets": [
+        "0xcccccccccccccccccccccccccccccccccccccccc"
+      ]
+    }
+  ],
+  "backingCandidates": [
+    {
+      "loanId": "LOAN-DEMO",
+      "transferRow": 1,
+      "kind": "unknown",
+      "source": "fictional example"
+    }
+  ]
 }

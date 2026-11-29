@@ -1,3 +1,4 @@
+import {extendedAudit} from './src/forensic-extended.js';
 import {audit,digest,verifyFiles,safePath} from './src/forensic-core.js';
 import {zipStore} from './src/forensic-zip.js';
 import {download} from './src/export.js';
@@ -5,11 +6,11 @@ const $=id=>document.getElementById(id),enc=new TextEncoder();let current=null,i
 const json=x=>enc.encode(JSON.stringify(x,null,2));
 function save(name,b,type){download(name,new Blob([b],{type}),type)}
 function status(s){$('status').textContent=s}
-function show(r){const root=$('results');root.replaceChildren();for(const [title,rows] of [['取引チェック',r.events],['内部交換候補',r.findings],['資金経路（入力記録）',r.links],['外部精算グループ',r.settlements]]){
+function show(r){const root=$('results');root.replaceChildren();for(const [title,rows] of [['取引チェック',r.events],['内部交換候補',r.findings],['資金経路（入力記録）',r.links],['外部精算グループ',r.settlements],['合算・部分集約・収支',r.sweepGroups],['レンディング利益候補',r.lendingReview]]){
  const h=document.createElement('h3');h.textContent=title+'：'+rows.length+'件';root.append(h);
  const pre=document.createElement('pre');pre.textContent=JSON.stringify(rows.slice(0,100),null,2);root.append(pre);
  }const p=document.createElement('p');p.textContent=r.limitations.join(' / ')+' 表示は各100件まで、JSONには全件収録。';root.append(p)}
-$('run').onclick=async()=>{current=null;inputBytes=null;$('results').replaceChildren();try{const f=$('input').files[0];if(!f||f.size>20*1024*1024)throw Error('JSON 20 MiB以下を選択');inputBytes=new Uint8Array(await f.arrayBuffer());current=audit(JSON.parse(new TextDecoder().decode(inputBytes)));current.inputSha256=await digest(inputBytes);show(current);status('入力データの検証完了（ライブ照会なし）')}catch(e){status(e.message)}};
+$('run').onclick=async()=>{current=null;inputBytes=null;$('results').replaceChildren();try{const f=$('input').files[0];if(!f||f.size>20*1024*1024)throw Error('JSON 20 MiB以下を選択');inputBytes=new Uint8Array(await f.arrayBuffer());const input=JSON.parse(new TextDecoder().decode(inputBytes));current=extendedAudit(input,audit(input));current.inputSha256=await digest(inputBytes);show(current);status('入力データの検証完了（ライブ照会なし）')}catch(e){status(e.message)}};
 $('save').onclick=()=>{if(current)save('audit.json',json(current),'application/json')};
 $('print').onclick=()=>window.print();
 $('pack').onclick=async()=>{const b=$('pack');b.disabled=true;try{if(!current)throw Error('先に検証してください');const files=new Map([['input.json',inputBytes],['audit.json',json(current)],['README.txt',enc.encode('Imported-data audit only. Verify source and chain independently. Extract and use Forensic Audit folder verification. SHA-256 is byte integrity only.')]]);let size=inputBytes.length;
