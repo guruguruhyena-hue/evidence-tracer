@@ -11,7 +11,8 @@
     "reconciliation:test": "node scripts/reconciliation-test.mjs",
     "report:test": "node scripts/report-test.mjs",
     "forensic:test": "node scripts/forensic-test.mjs",
-    "forensic:extended:test": "node scripts/forensic-extended-test.mjs"
+    "forensic:extended:test": "node scripts/forensic-extended-test.mjs",
+    "universal:test": "node scripts/universal-test.mjs"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438"
