@@ -78,7 +78,7 @@ $('clearAux').onclick=()=>{if(!busy){extraction=null;comparison=null;renderPlus(
 $('graphSave').onclick=()=>{if(!busy)download('related-graph.json',j(networkGraph(events,selected)),'application/json')};
 
 $('saveSnapshot').onclick=()=>task(async()=>{if(!$('snapshotConsent').checked)throw Error(tr('snapshotConsent'));if(!confirm(tr('saveSnapshot')+'?'))return;const p=packet();if(enc.encode(j(p)).byteLength>40*1024*1024)throw Error('Case metadata exceeds 40 MiB');await saveSnapshot({packet:p,originals:[...originals],savedAt:new Date().toISOString()})});
-$('loadSnapshot').onclick=()=>task(async()=>{if(!confirm(tr('confirmRestore')))return;const s=await loadSnapshot();if(!s)throw Error(tr('noSnapshot'));if(!Array.isArray(s.originals)||s.originals.length>200)throw Error('Invalid local snapshot');await restorePacket(s.packet,new Map(s.originals))});
+$('loadSnapshot').onclick=()=>task(async()=>{if(!confirm(tr('confirmRestore')))return;const s=await loadSnapshot();if(!s)throw Error(tr('noSnapshot'));if(!Array.isArray(s.originals)||s.originals.length>200)throw Error('Invalid local snapshot');const map=new Map(s.originals);for(const e of s.packet.evidence||[])if(e.attached&&!map.has(e.id))throw Error('Expected original missing: '+e.id);await restorePacket(s.packet,map)});
 $('clearSnapshot').onclick=()=>task(async()=>{if(confirm(tr('clearSnapshot')+'?'))await clearSnapshot()});
 $('runHistory').onclick=()=>task(async()=>{if(!$('consent').checked)throw Error(tr('consent'));historyReview=null;historyReview=await solHistory($('historyAddress').value.trim(),Number($('historySlot').value),Number($('historyPages').value))});
 $('saveHistory').onclick=()=>{if(historyReview&&!busy)download('sol-history-audit.json',j(historyReview),'application/json')};

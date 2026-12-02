@@ -87,6 +87,14 @@ jobs:
           npm run universal:plus:test
           node --check src/universal-review.js
           npm run universal:review:test
+          npm run forensic:test
+          npm run forensic:extended:test
+      - name: Universal browser smoke (fictional data, mocked RPC)
+        if: github.event_name == 'push'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium --with-deps
+          node scripts/universal-browser-smoke.mjs
       - name: Refresh public IZAKA-YA historical price cache
         if: github.event_name != 'push'
         run: |

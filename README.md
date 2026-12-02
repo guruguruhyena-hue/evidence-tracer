@@ -1,3 +1,7 @@
+## Browser regression gate
+
+Push builds run headless Chromium with fictional evidence, local snapshot reload, extracted ZIP integrity/restore and mocked (not live) SOL provider responses. Browser checks use test-only Playwright, not a runtime dependency. Existing forensic core tests also run before deployment.
+
 ## Universal review and local continuity
 
 Opt-in one-case IndexedDB snapshot (unencrypted, same-origin accessible; avoid shared devices), verified extracted-folder restoration, archived previous checks rather than fresh claims, connected-record SVG with bounded layout, and dual-provider SOL signature pagination audit. History is bounded (200 signatures/page, 1–10 pages/provider); empty or equal results do not establish absence or completeness. All raw successful/error observations and stop reasons are retained in the case export. `npm run universal:review:test`.
