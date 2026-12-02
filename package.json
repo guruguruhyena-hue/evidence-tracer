@@ -13,7 +13,8 @@
     "forensic:test": "node scripts/forensic-test.mjs",
     "forensic:extended:test": "node scripts/forensic-extended-test.mjs",
     "universal:test": "node scripts/universal-test.mjs",
-    "universal:plus:test": "node scripts/universal-plus-test.mjs"
+    "universal:plus:test": "node scripts/universal-plus-test.mjs",
+    "universal:review:test": "node scripts/universal-review-test.mjs"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438"

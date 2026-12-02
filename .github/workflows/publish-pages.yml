@@ -85,6 +85,8 @@ jobs:
           node --check src/universal-plus.js
           npm run universal:test
           npm run universal:plus:test
+          node --check src/universal-review.js
+          npm run universal:review:test
       - name: Refresh public IZAKA-YA historical price cache
         if: github.event_name != 'push'
         run: |

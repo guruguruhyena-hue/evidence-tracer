@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {layoutGraph,collectHistory,compareHistories} from '../src/universal-review-core.js';
+const sig=c=>c.repeat(64),row=(c,slot)=>({signature:sig(c),slot,err:null,blockTime:null});
+const address='A'.repeat(32),calls=[];
+const a=await collectHistory(address,0,3,async(m,p)=>{calls.push(p);return calls.length===1?[row('B',5),row('C',4)]:[row('D',3)]},2);
+assert.equal(a.stop,'SHORT_PAGE');assert.equal(a.records.length,3);assert.equal(calls[1][1].before,sig('C'));
+const b=await collectHistory(address,0,2,async()=>[],2);
+assert.equal(compareHistories(a,b).status,'PROVIDER_DIFFERENCE');assert.equal(compareHistories(b,b).status,'EMPTY_RESPONSES_NOT_PROOF');
+const bad=await collectHistory(address,0,3,async()=>[row('B',5),row('C',4)],2);assert.equal(bad.stop,'ERROR');
+const capped=await collectHistory(address,0,1,async()=>[row('B',5),row('C',4)],2);assert.equal(capped.stop,'PAGE_LIMIT');assert.equal(compareHistories(capped,capped).status,'BOUNDED_MATCH_NOT_COMPLETE');
+const lower=await collectHistory(address,4,3,async()=>[row('B',5),row('C',3)],2);assert.equal(lower.stop,'LOWER_SLOT_REACHED');assert.equal(lower.records.length,1);
+assert.equal(layoutGraph({edges:[{from:'evm:1|X',to:'evm:1|Y'}]},24).nodes.length,2);
+assert.equal(layoutGraph({edges:[{from:'evm:1|X',to:'evm:1|Y'}]},1).limited,true);
+console.log('Universal review tests passed');

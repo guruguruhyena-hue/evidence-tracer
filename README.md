@@ -1,3 +1,7 @@
+## Universal review and local continuity
+
+Opt-in one-case IndexedDB snapshot (unencrypted, same-origin accessible; avoid shared devices), verified extracted-folder restoration, archived previous checks rather than fresh claims, connected-record SVG with bounded layout, and dual-provider SOL signature pagination audit. History is bounded (200 signatures/page, 1–10 pages/provider); empty or equal results do not establish absence or completeness. All raw successful/error observations and stop reasons are retained in the case export. `npm run universal:review:test`.
+
 ## Universal expansion
 
 Original PDF text-layer / UTF-8 text identifier extraction, document line-count comparison (not semantic diff), timeline search, connected-record network up to three expansions, explicit native SOL and XRP individual transaction rechecks with two fixed providers and raw response preservation. No full history, SPL tokens, image OCR, legal attribution or automatic cross-chain linking. PDF.js is vendored by CI. Previous extraction/comparison results are cleared on case mutations. Tests: `npm run universal:plus:test`.
