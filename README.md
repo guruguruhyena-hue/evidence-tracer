@@ -1,3 +1,7 @@
+## Universal expansion
+
+Original PDF text-layer / UTF-8 text identifier extraction, document line-count comparison (not semantic diff), timeline search, connected-record network up to three expansions, explicit native SOL and XRP individual transaction rechecks with two fixed providers and raw response preservation. No full history, SPL tokens, image OCR, legal attribution or automatic cross-chain linking. PDF.js is vendored by CI. Previous extraction/comparison results are cleared on case mutations. Tests: `npm run universal:plus:test`.
+
 ## Evidence Tracer Universal (experimental, JA / EN)
 
 [One-page workspace](./universal.html): blank case, file SHA-256 registration, manual timeline and strict standard CSV import, source-linked selected record and reported transfer diagram, structural warnings, explicit BTC/EVM API recheck, optional advanced forensic JSON, case JSON/CSV, browser print/PDF, evidence ZIP and extracted-folder verification. Interface and report headings switch JA/EN; original evidence stays unchanged. Case JSON restore resets checks and requires original file reattachment by hash; no persistent browser storage. PDFs/images/email contents are not automatically parsed. Live and audit limitations remain as below. `npm run universal:test`. No real case data bundled.

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "universal.html"
+      - "scripts/universal*.mjs"
+      - "package.json"
       - "guide.html"
       - "guide.js"
       - "flow-reconcile.html"
@@ -78,6 +81,10 @@ jobs:
           node --check valuation-police-ui.js
           node scripts/valuation-test.mjs
           node scripts/shared-cache-test.mjs
+          node --check src/universal-ui.js
+          node --check src/universal-plus.js
+          npm run universal:test
+          npm run universal:plus:test
       - name: Refresh public IZAKA-YA historical price cache
         if: github.event_name != 'push'
         run: |
@@ -97,7 +104,7 @@ jobs:
         run: |
           mkdir -p _site
           cp ./*.html _site/
-          cp valuation.js valuation-worker.js valuation-audit.js valuation-police-ui.js historical-price-sources.js shared-price-db.js history-converter.js history-import-ui.js flow-reconcile.js flow-reconcile-ui.js guide.js _site/
+          cp valuation.js valuation-worker.js valuation-audit.js valuation-police-ui.js historical-price-sources.js shared-price-db.js history-converter.js history-import-ui.js flow-reconcile.js flow-reconcile-ui.js guide.js tx-verify.js btc-verify.js report.js forensic-audit.js forensic-live.js _site/
           test -d src && cp -R src _site/ || true
           test -d vendor && cp -R vendor _site/ || true
           test -f app.js && cp app.js _site/ || true

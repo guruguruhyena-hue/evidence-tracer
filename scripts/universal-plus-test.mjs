@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {networkGraph,extractCandidates,compareText,solTransfer,xrpTransfer} from '../src/universal-plus-core.js';
+const row=(id,from,to,chain='evm:1')=>({id,from,to,chain,type:'transfer',amount:'1',asset:'DEMO'});
+assert.equal(networkGraph([row('a','X','Y'),row('b','Y','Z'),row('c','Y','Q','evm:10')],'a').edges.length,2);
+assert.equal(extractCandidates('0x'+'a'.repeat(64)).hits[0].kind,'EVM_TX');
+assert.deepEqual(compareText('A\nB\nB','A\nC').removed,[{text:'B',count:2}]);
+assert.equal(compareText('A\nB','B\nA').normalizedSequenceEqual,false);
+const e={txid:'demo',asset:'SOL',contract:'',eventIndex:'0',from:'a',to:'b',amount:'0.000000001'};
+const raw={result:{slot:1,transaction:{signatures:['demo'],message:{instructions:[{programId:'11111111111111111111111111111111',parsed:{type:'transfer',info:{source:'a',destination:'b',lamports:1}}}]}},meta:{err:null,fee:5000}}};
+assert.equal(solTransfer(raw,e).status,'RPC_TRANSFER_FIELDS_MATCH');assert.equal(solTransfer(raw,{...e,amount:'0.000000002'}).status,'RPC_TRANSFER_FIELDS_MISMATCH');
+assert.equal(xrpTransfer({result:{validated:true,hash:'DEMO',TransactionType:'Payment',Account:'a',Destination:'b',meta:{TransactionResult:'tesSUCCESS',delivered_amount:'1'}}},{...e,asset:'XRP',amount:'0.000001'}).status,'RPC_TRANSFER_FIELDS_MATCH');
+assert.equal(xrpTransfer({result:{validated:false}},{...e,asset:'XRP'}).status,'UNAVAILABLE_OR_UNSUPPORTED');
+console.log('Universal plus tests passed');
